@@ -2,8 +2,7 @@
    ZONE GROUP — SISTEMI VIZUAL
    ---------------------------------------------------------------------
    Koncepti: faqja është një fletë vizatimi teknik. Kornizë me vijë
-   flokëzuese, bllok titulli, referenca në mono, dhe një prerje objekti
-   në të cilën secila kompani e grupit është një shtresë sistemi.
+   flokëzuese, bllok titulli dhe referenca në mono.
 
    Ngjyra e prindit është metal i furçuar — e pangopur me qëllim, që të
    mos konkurrojë me asnjë nga 14 ngjyrat e degëve. Ngjyrat e degëve
@@ -78,9 +77,7 @@ body{
   letter-spacing:.005em;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
-  /* `clip` where supported: unlike `hidden` it never creates a scroll
-     container, which is what keeps position:sticky working inside the
-     hero. `hidden` stays as the fallback for older browsers. */
+  /* `clip` where supported; `hidden` is the fallback for older browsers. */
 }
 @supports (overflow:clip){
   body{ overflow-x:clip; }
@@ -350,8 +347,6 @@ h1,h2,h3,h4{ margin:0; font-family:var(--disp); font-weight:600; line-height:1.0
   padding-bottom:clamp(56px,7vw,96px);
   overflow:hidden;
 }
-/* Must be `clip`, not `hidden`: `hidden` would make .hero a scroll
-   container and the sticky render inside it would stop sticking. */
 @supports (overflow:clip){
   .hero{ overflow:clip; }
 }
@@ -369,13 +364,10 @@ h1,h2,h3,h4{ margin:0; font-family:var(--disp); font-weight:600; line-height:1.0
 .hero__grid{
   display:grid; gap:clamp(30px,3.4vw,56px) clamp(34px,4.4vw,66px);
   grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
-  grid-template-areas:"txt meta" "fig fig";
+  grid-template-areas:"txt meta";
   align-content:center;
 }
 .hero__txt{ grid-area:txt; }
-/* The render spans the sheet. It keeps its own 1024/576 ratio, so it
-   grows with the column instead of being squeezed into a side panel. */
-.hero__fig{ grid-area:fig; align-self:stretch; min-width:0; }
 .hero__meta{ grid-area:meta; align-self:end; justify-content:end; }
 
 .eyebrow{
@@ -747,7 +739,7 @@ h1,h2,h3,h4{ margin:0; font-family:var(--disp); font-weight:600; line-height:1.0
 @media (max-width:1020px){
   .hero__grid{
     grid-template-columns:1fr;
-    grid-template-areas:"txt" "meta" "fig";
+    grid-template-areas:"txt" "meta";
     gap:clamp(30px,5vw,44px);
   }
   .hero__meta{ align-self:start; justify-content:start; }

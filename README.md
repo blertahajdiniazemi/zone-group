@@ -4,6 +4,15 @@ Ridizajn i plotë i `zonegroup-ks.com`. HTML, CSS dhe JavaScript të thjeshtë.
 Pa mjete ndërtimi, pa varësi, pa pagesa mujore. Hapeni `index.html` me dy
 klikime për ta parë.
 
+Për ta provuar përmes HTTP, nisni këtë komandë brenda dosjes së projektit:
+
+```bash
+python3 -m http.server 8000
+```
+
+Pastaj hapni <http://localhost:8000>. Faqja është statike dhe nuk kërkon
+instalim paketash ose hap ndërtimi.
+
 E gjithë përmbajtja që sheh vizitori është në shqip. Kodi, emrat e
 variablave dhe komentet teknike janë në anglisht — si te faqet e degëve.
 
@@ -17,9 +26,6 @@ variablave dhe komentet teknike janë në anglisht — si te faqet e degëve.
 | `index.html` | Struktura e faqes | Rrallë |
 | `style.css` | Sistemi vizual i faqes | Vetëm për pamjen |
 | `app.js` | Ndërton faqen nga `data.js` | Jo |
-| `tower.css` | Pamja e vizualizimit të kullës | Jo |
-| `tower.js` | Sjellja e vizualizimit të kullës | Jo |
-| `tower.jpg` | Renderi i kullës, 1024 × 576 | Jo |
 | `CNAME` | Domeni për GitHub Pages | Jo |
 
 **Rregull i vetëm i rëndësishëm: teksti nuk shkruhet në `index.html`.**
@@ -42,56 +48,6 @@ Korniza me vijë flokëzuese, shenjat në qoshe, referenca vertikale në të
 majtë dhe blloku i titullit në fund vijnë nga vizatimi teknik — artefakti
 që të katërmbëdhjetë kompanitë e prodhojnë dhe e lexojnë çdo ditë. Kjo e
 ndan prindin nga çdo faqe holdingu me shabllon.
-
-**Nënshkrimi është kulla.**
-
-Në hero qëndron një render i vetëm i objektit — nga dy nivelet e
-parkingut nëntokësor te çatia — mbi të cilin vizatohen sistemet teknike.
-Renderi është `tower.jpg`; gjithçka tjetër është SVG dhe HTML të
-vizatuara sipër tij.
-
-Blloku ka tri shtresa, të gjitha të mbyllura brenda `.zone-stage`, që
-regjistrimi të mos zhvendoset kurrë:
-
-- **Renderi** — fotografia e objektit, plus disa blloqe `.zone-relight`
-  që barazojnë temperaturën e dritës në ato dritare që janë ndriçuar më
-  ftohtë se dhoma së cilës i përkasin.
-- **Mbivendosja SVG** — një kanavacë `1024 × 576` ku vizatohen tubat,
-  kabllot, nyjet, dritaret e ndezura, konet e kamerave dhe alarmet.
-- **Kabinat e ashensorëve** — dy elemente HTML që udhëtojnë nëpër dy
-  boshtet e vazhdueshme, me ndalesa te dyert e secilit kat.
-
-Të gjitha koordinatat janë në hapësirën `1024 × 576` të renderit dhe
-pozicionohen në përqindje. Prandaj blloku është plotësisht responsiv pa
-asnjë llogaritje gjatësie në JavaScript, dhe proporcioni `16:9` ruhet me
-`aspect-ratio` në çdo gjerësi.
-
-**Lista e degëve është kontrolli.**
-
-Poshtë renderit qëndrojnë katërmbëdhjetë kartela, një për secilën
-kompani. Zgjedhja e njërës luan sekuencën e sistemit të asaj dege brenda
-objektit: sistemi vjen nga origjina e vet — tabela kryesore, dhoma e
-serverëve, bërthama — dhe shtrihet nëpër katet. Kur zgjidhni një degë
-tjetër, e para tërhiqet përgjatë të njëjtave vija nga të cilat erdhi.
-
-Në pajisjet me mi, qëndrimi mbi një kartelë për 250 ms jep një parapamje
-të shkurtër. Në celular kjo nuk ekziston — kartelat janë butona me
-`role="button"` dhe `aria-pressed`, dhe funksionojnë me prekje e me
-tastierë njësoj.
-
-### Ndarja 10 + 4
-
-Kjo nuk është e sajuar — del nga shërbimet reale të degëve:
-
-- **Dhjetë kompani janë sisteme fizike brenda objektit** — tuba, kabllo,
-  boshte, detektorë. Sekuenca e tyre shtrihet nëpër katet e kullës.
-- **Katër kompani rrethojnë objektin** — Software, Trading, Investments,
-  Real Estate. Ato nuk janë tuba a kabllo, prandaj sekuenca e tyre
-  luhet rreth objektit: në rrugë, në lobi, në ekranet e tij.
-
-Prandaj një hotel tregon *10 sisteme · 10 kompani*, kurse një objekt
-industrial tregon *8 sisteme · 9 kompani*: aty hyn edhe Trading për
-furnizim, që nuk është sistem në mur.
 
 ---
 
@@ -210,26 +166,18 @@ Në këtë bllok publikohen vetëm shifrat e konfirmuara.
 - Çdo tekst kalon pragun **WCAG AA** (4.5:1). Vlera më e ulët në faqe
   është 4.54:1.
 - Fokusi i tastierës është i dukshëm kudo, me kontur metalik.
-- Kartelat e degëve, filtrat dhe fazat janë butona të vërtetë me
-  `aria-pressed`, jo elemente dekorative. Kartelat e degëve kanë
-  `role="button"`, `tabindex` dhe përgjigjen te Enter e Space.
+- Filtrat dhe fazat janë butona të vërtetë me `aria-pressed`,
+  funksionojnë me tastierë dhe tregojnë gjendjen e zgjedhur.
 - Titujt janë hierarkikë: një `h1`, pastaj `h2` për secilin seksion.
-- `prefers-reduced-motion` ndal çdo lëvizje: kamera nuk zhvendoset,
-  vijat vizatohen menjëherë dhe kabinat nuk udhëtojnë. Sistemi i degës
-  së zgjedhur shfaqet i plotë, thjesht pa animacion.
-- Renderi ka `aria-label` që përshkruan objektin dhe sjelljen e bllokut;
-  mbivendosjet dekorative janë `aria-hidden`.
+- `prefers-reduced-motion` shfaq menjëherë përmbajtjen dhe zvogëlon
+  lëvizjet e ndërfaqes.
 
 ---
 
 ## Performanca
 
-- Pesë skedarë teksti dhe një fotografi. Zero varësi, zero korniza.
-- Vizualizimi është SVG dhe HTML mbi një render të vetëm — pa WebGL,
-  pa Canvas, pa modele 3D.
-- Renderi është skedar i veçantë (`tower.jpg`, ~390 KB), jo `data:` i
-  ngjitur brenda HTML-së, prandaj shfletuesi e ruan në cache dhe
-  `index.html` mbetet nën 25 KB.
+- Katër skedarë të faqes: HTML, CSS dhe dy skedarë JavaScript.
+  Zero varësi, zero korniza.
 - Fontet ngarkohen me `preconnect` dhe `display=swap`.
 - Rrjetë sigurie: pas 3.5 sekondash çdo element i mbetur i fshehur
   shfaqet, që faqja të mos mbetet bosh nëse `IntersectionObserver`
@@ -239,10 +187,8 @@ Në këtë bllok publikohen vetëm shifrat e konfirmuara.
 
 ## Vendosja online
 
-1. Ngarkoni `index.html`, `style.css`, `data.js`, `app.js`, `tower.css`,
-   `tower.js`, `tower.jpg` dhe `CNAME` në depon publike të GitHub.
-   **`tower.jpg` është i domosdoshëm** — pa të, blloku i kullës mbetet
-   bosh.
+1. Ngarkoni `index.html`, `style.css`, `data.js`, `app.js` dhe `CNAME`
+   në depon publike të GitHub.
 2. **Settings → Pages**, burimi `Deploy from a branch`, dega `main`,
    dosja `/ (root)`.
 3. Drejtoni `zonegroup-ks.com` te GitHub sipas
@@ -260,36 +206,6 @@ Nën-domenet e degëve nuk preken. Ato mbeten ashtu siç janë.
 cikli llogariten nga `data.js`. Nëse dikush i shkruan me dorë në HTML,
 ata do të bëhen të pasaktë me redaktimin e parë dhe askush nuk do ta
 vërejë.
-
-**Vizualizimi i kullës është i izoluar me qëllim.** Çdo klasë e tij
-fillon me `zone-` ose `zg-`, çdo `@keyframes` me `zg-`, dhe tokenët e
-tij të ngjyrave rrinë te `#zone-animation-block`, jo te `:root`. Në JS,
-çdo kërkim në DOM niset nga ai element. Prandaj `tower.css` dhe
-`tower.js` nuk mund ta prekin pjesën tjetër të faqes — dhe anasjelltas.
-Nëse shtoni diçka atje, ruajeni të njëjtën rregull.
-
-**Gjeometria është në hapësirën `1024 × 576` të renderit.** Të gjitha
-koordinatat te `G` në krye të `tower.js` janë matur drejtpërdrejt mbi
-`tower.jpg`. Nëse renderi zëvendësohet me një tjetër, ato duhen matur
-sërish; asgjë nuk llogaritet vetvetiu. Pozicionimi bëhet në përqindje,
-prandaj asnjë nga këto nuk varet nga gjerësia e ekranit.
-
-**Renderi mbahet i pinguar derisa lista e degëve kalon poshtë tij.**
-Kjo është `position:sticky` te `.zone-scene`. Që të funksionojë, asnjë
-prind nuk guxon të ketë `overflow:hidden` — prandaj `body` dhe `.hero`
-te `style.css` përdorin `overflow:clip`, me `hidden` si rezervë. Nën
-800px lartësi ekrani pingimi lirohet, sepse renderi nuk do të nxinte nën
-kokën e faqes.
-
-**Sekuenca e secilës degë është një funksion te `PLAYS` në `tower.js`,**
-me të njëjtin rend si kartelat te `index.html` dhe si `KEYS`. Të tria
-duhet të mbeten të njëjtin rend. Ngjyra merret nga `--acc` që shkruhet
-inline te secila kartelë, jo nga `data.js`.
-
-**Kartelat e degëve janë tekst i shkruar në `index.html`,** jo i
-gjeneruar nga `data.js`. Ky është përjashtim i dytë nga rregulli i
-përgjithshëm, bashkë me fundfaqen. Nëse ndryshoni një emër kompanie te
-`data.js`, përditësojeni edhe këtu.
 
 **Kartela mbyllëse e regjistrit** nuk ka `data-cat`, prandaj filtrat e
 lënë gjithnjë të dukshme. Kjo e mban rrjetën pa vrimë kur kompanitë janë
