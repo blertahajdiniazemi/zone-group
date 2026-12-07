@@ -219,3 +219,18 @@ Shqipja mbetet gjuha kryesore; anglishtja është e integruar dhe nuk kërkon as
 - **Zgjedhja ruhet kudo:** në adresë (`?lang=en`), në një cookie të përbashkët për të gjitha faqet `*.zonegroup-ks.com` dhe në localStorage. Çdo lidhje drejt një kompanie të grupit e mbart gjuhën, kështu vizitori vazhdon në të njëjtën gjuhë nga një faqe në tjetrën.
 - **`i18n/en.js`** është fjalori anglisht i kësaj faqeje (teksti i saktë shqip → anglisht). Kur ndryshoni ose shtoni tekst në `index.html` ose `data.js`, përditësoni të njëjtën fjali edhe aty; çdo tekst që mungon mbetet shqip në versionin anglisht.
 - **`zg/`** përmban skedarët e përbashkët të ZONE GROUP (`zg-i18n.js` motori i gjuhës, `zg-nav.js` shiriti i grupit në faqet e kompanive, `zg.css`). Janë identikë në të 15 repot; nëse i ndryshoni ndonjëherë, kopjoni të njëjtët skedarë në çdo repo. Kjo faqe nuk e ngarkon `zg-nav.js`, sepse mega-menyja e saj i liston tashmë të 14 kompanitë.
+
+## Licenca
+
+Copyright © 2026 Zone Group. Të gjitha të drejtat e rezervuara.
+
+Ky nuk është projekt me burim të hapur. Ndalohet kopjimi, ndryshimi,
+rishpërndarja ose ripërdorimi i kodit, teksteve, imazheve dhe dizajnit
+të kësaj faqeje, tërësisht ose pjesërisht, pa leje me shkrim nga Zone Group.
+Kushtet e plota janë në skedarin [`LICENSE`](LICENSE).
+
+Për leje, shkruani në info@zonegroup-ks.com.
+
+**English:** All rights reserved. The code, text, images and design may
+not be copied, modified, redistributed or reused without written
+permission from Zone Group. See [`LICENSE`](LICENSE).
