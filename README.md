@@ -210,3 +210,12 @@ vërejë.
 **Kartela mbyllëse e regjistrit** nuk ka `data-cat`, prandaj filtrat e
 lënë gjithnjë të dukshme. Kjo e mban rrjetën pa vrimë kur kompanitë janë
 katërmbëdhjetë — numër që nuk pjesëtohet me tre.
+
+## Gjuhët (SQ / EN) dhe navigimi i grupit
+
+Shqipja mbetet gjuha kryesore; anglishtja është e integruar dhe nuk kërkon asnjë konfigurim, shërbim apo hap ndërtimi.
+
+- **Ndërprerësi SQ / EN** ndodhet në kokën e faqes (në celular pranë butonit të menysë) dhe në fund të faqes. Versioni anglisht hapet edhe drejtpërdrejt: `https://zonegroup-ks.com/?lang=en`.
+- **Zgjedhja ruhet kudo:** në adresë (`?lang=en`), në një cookie të përbashkët për të gjitha faqet `*.zonegroup-ks.com` dhe në localStorage. Çdo lidhje drejt një kompanie të grupit e mbart gjuhën, kështu vizitori vazhdon në të njëjtën gjuhë nga një faqe në tjetrën.
+- **`i18n/en.js`** është fjalori anglisht i kësaj faqeje (teksti i saktë shqip → anglisht). Kur ndryshoni ose shtoni tekst në `index.html` ose `data.js`, përditësoni të njëjtën fjali edhe aty; çdo tekst që mungon mbetet shqip në versionin anglisht.
+- **`zg/`** përmban skedarët e përbashkët të ZONE GROUP (`zg-i18n.js` motori i gjuhës, `zg-nav.js` shiriti i grupit në faqet e kompanive, `zg.css`). Janë identikë në të 15 repot; nëse i ndryshoni ndonjëherë, kopjoni të njëjtët skedarë në çdo repo. Kjo faqe nuk e ngarkon `zg-nav.js`, sepse mega-menyja e saj i liston tashmë të 14 kompanitë.

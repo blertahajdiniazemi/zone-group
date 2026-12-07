@@ -830,3 +830,19 @@ body.locked{ overflow:hidden; }
   transition:opacity .35s var(--ease), visibility 0s linear .35s;
 }
 .scrim--on{ opacity:1; visibility:visible; transition:opacity .35s var(--ease), visibility 0s; }
+
+/* ---------- 26. GJUHA (SQ / EN) ------------------------------------ */
+/* Ndërprerësi vendoset nga zg/zg-i18n.js te [data-zg-lang-switch];
+   stili bazë është te zg/zg.css. */
+.head__lang{ display:flex; align-items:center; flex-shrink:0; }
+.foot__lang{
+  display:flex; flex-wrap:wrap; align-items:center; gap:12px;
+  margin-top:22px;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--faint);
+}
+@media (max-width:860px){
+  .head__lang{ margin-left:auto; }
+  .head__lang ~ .burger{ margin-left:0; }
+}
+@media print{ .head__lang,.foot__lang{ display:none !important; } }

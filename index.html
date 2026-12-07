@@ -37,6 +37,13 @@
   "address":{"@type":"PostalAddress","addressLocality":"Prishtinë","addressCountry":"XK"}
 }
 </script>
+<link rel="stylesheet" href="zg/zg.css">
+<link rel="alternate" hreflang="sq" href="https://zonegroup-ks.com/">
+<link rel="alternate" hreflang="en" href="https://zonegroup-ks.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://zonegroup-ks.com/">
+<!-- ZONE GROUP: language (SQ default / EN) — see zg/zg-i18n.js and i18n/en.js -->
+<script src="zg/zg-i18n.js"></script>
+<script src="i18n/en.js"></script>
 </head>
 
 <body>
@@ -75,6 +82,9 @@
       </button>
       <a class="nav__i" href="#cikli">Cikli</a>
     </nav>
+
+    <!-- SQ / EN (zg/zg-i18n.js) -->
+    <div class="head__lang" data-zg-lang-switch="zg-lang--head"></div>
 
     <a class="btn btn--solid btn--sm head__cta" href="#kontakt">
       Diskuto projektin <span class="btn__a" aria-hidden="true">→</span>
@@ -307,6 +317,10 @@
           <span class="mark__txt"><b>ZONE</b> <span>GROUP</span></span>
         </a>
         <p class="foot__tag">Një objekt. Një grup. Çdo sistem.</p>
+        <div class="foot__lang">
+          <span>Gjuha e faqes</span>
+          <span data-zg-lang-switch="zg-lang--foot"></span>
+        </div>
       </div>
 
       <div class="foot__cols">
